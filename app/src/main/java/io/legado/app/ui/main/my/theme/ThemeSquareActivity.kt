@@ -44,7 +44,7 @@ class ThemeSquareActivity : BaseActivity<ActivityThemeSquareBinding>() {
         }
     }
 
-    private val chipAdapter by lazy {
+    private val chipAdapter: CategoryAdapter by lazy {
         CategoryAdapter { cat ->
             category = cat
             chipAdapter.setSelected(cat)

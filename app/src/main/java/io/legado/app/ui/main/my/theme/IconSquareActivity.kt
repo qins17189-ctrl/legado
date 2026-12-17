@@ -39,7 +39,7 @@ class IconSquareActivity : BaseActivity<ActivityIconSquareBinding>() {
         IconOption("icon6", "Launcher6")
     )
 
-    private val adapter by lazy {
+    private val adapter: IconSquareAdapter by lazy {
         IconSquareAdapter { option ->
             LauncherIconHelp.changeIcon(option.component)
             toastOnUi(R.string.theme_icon_changed)
