@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 榜单第 1 名角标：蓝色圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF29A9EB" />
+    <corners android:radius="6dp" />
+</shape>

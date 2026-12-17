@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 日历图标（累计统计用） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M5,5h14a1,1 0,0 1,1 1v13a1,1 0,0 1,-1 1H5a1,1 0,0 1,-1 -1V6a1,1 0,0 1,1 -1z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF000000" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,10h16M8,3v4M16,3v4"
+        android:strokeWidth="2"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round" />
+</vector>

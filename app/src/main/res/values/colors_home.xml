@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 首页仪表盘颜色（日间） -->
+<resources>
+    <color name="home_bg">#FFF5F5F5</color>
+    <color name="home_card">#FFFFFFFF</color>
+    <color name="home_card_text">#DE000000</color>
+    <color name="home_secondary_text">#8A000000</color>
+    <color name="home_accent">#FF1E88E5</color>
+    <color name="home_chip_bg">#FFE3F2FD</color>
+    <color name="home_track">#FFE0E0E0</color>
+</resources>

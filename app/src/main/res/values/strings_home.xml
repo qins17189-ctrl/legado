@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 首页仪表盘新增字符串 -->
+<resources>
+    <string name="home">首页</string>
+    <string name="explore_tab">探索</string>
+    <string name="rss_manage">订阅管理</string>
+    <string name="rss_manage_desc">查看订阅源的更新</string>
+
+    <string name="home_greeting_morning">早上好</string>
+    <string name="home_greeting_forenoon">上午好</string>
+    <string name="home_greeting_noon">中午好</string>
+    <string name="home_greeting_afternoon">下午好</string>
+    <string name="home_greeting_evening">晚上好</string>
+    <string name="home_greeting_night">夜深了</string>
+    <string name="home_date_today_read">%1$s · 今日已读 %2$d 分钟</string>
+    <string name="home_streak_days">连续 %1$d 天</string>
+    <string name="home_week_minutes">本周 %1$d 分钟</string>
+
+    <string name="home_reading_now">正在读</string>
+    <string name="home_reading_chapter">第 %1$d 章 %2$s</string>
+    <string name="home_book_read_time">本书已读 %1$s</string>
+
+    <string name="home_today_goal">今日目标</string>
+    <string name="home_goal_sub">%1$d / %2$d 分钟</string>
+    <string name="continue_reading">继续阅读</string>
+    <string name="daily_goal_title">每日目标（分钟）</string>
+
+    <string name="home_keep_reading">继续阅读</string>
+    <string name="home_trend">阅读趋势</string>
+    <string name="home_trend_sub">近 7 天累计 %1$d 分钟</string>
+
+    <string name="home_total_stats">累计统计</string>
+    <string name="home_stat_7d">近7天时长</string>
+    <string name="home_stat_days">阅读天数</string>
+    <string name="home_stat_finished">读完本数</string>
+    <string name="home_stat_words">累计字数</string>
+    <string name="home_minutes_value">%1$d 分钟</string>
+    <string name="home_days_value">%1$d 天</string>
+    <string name="home_books_value">%1$d 本</string>
+
+    <string name="home_library">书库概览</string>
+    <string name="home_library_total">书架共 %1$d 本书</string>
+    <string name="home_lib_all">全部</string>
+    <string name="home_lib_reading">阅读中</string>
+    <string name="home_lib_unread">未读</string>
+    <string name="home_lib_finished">已读完</string>
+
+    <string name="home_recent_notes">最近笔记</string>
+    <string name="home_notes_empty">还没有笔记，阅读时记录想法吧</string>
+    <string name="home_adjust_layout">调整首页布局</string>
+
+    <string name="home_search_hint">搜索书本或者作者</string>
+    <string name="home_refresh">刷新</string>
+    <string name="home_rank_title">全网热门榜</string>
+    <string name="home_rank_subtitle">各站榜单实时汇总 · 名次来自本站</string>
+    <string name="home_rank_loading">正在拉取各站榜单…</string>
+    <string name="home_rank_no_source">还没有导入带榜单的书源\n先导入书源，榜单才能拉取</string>
+    <string name="home_rank_no_rank">已导入的书源里没有榜单类发现页\n去发现页可以查看各书源的榜单</string>
+    <string name="home_rank_failed">榜单拉取失败\n检查网络，或看看书源是否失效</string>
+    <string name="home_rank_source">%1$s · %2$s（本站第 %3$d 名）</string>
+    <string name="home_go_explore">去发现找书</string>
+    <string name="home_go_source">去导入书源</string>
+    <string name="home_retry">重试</string>
+
+    <!-- [HOME-MOD] 主题管理 -->
+    <string name="theme_shortcuts">主题与外观</string>
+    <string name="theme_manage">主题管理</string>
+    <string name="theme_manage_desc">主题广场、图标广场、日间夜间主题</string>
+    <string name="theme_font_manage">字体管理</string>
+    <string name="theme_font_manage_desc">添加、选择正文字体</string>
+    <string name="theme_read_bg">阅读背景</string>
+    <string name="theme_read_bg_desc">切换、添加阅读排版背景</string>
+    <string name="theme_history">历史记录</string>
+    <string name="theme_history_desc">看过的书都在这里</string>
+    <string name="theme_square">主题广场</string>
+    <string name="theme_square_sub">海量精美主题</string>
+    <string name="theme_icon_square">图标广场</string>
+    <string name="theme_icon_square_sub">个性图标随心选</string>
+    <string name="theme_featured">精选推荐</string>
+    <string name="theme_setting_title">主题设置</string>
+    <string name="theme_day_mode">日间模式</string>
+    <string name="theme_night_mode">夜间模式</string>
+    <string name="theme_not_selected">未选择</string>
+    <string name="theme_select_in_square">可在主题广场中选择</string>
+    <string name="theme_font">字体</string>
+    <string name="theme_font_nav">导航字体</string>
+    <string name="theme_font_title">标题字体</string>
+    <string name="theme_font_body">常规字体</string>
+    <string name="theme_font_follow">跟随主题：系统默认</string>
+    <string name="theme_font_follow_chip">跟随</string>
+    <string name="theme_font_custom_chip">自定义</string>
+    <string name="theme_cover">封面</string>
+    <string name="theme_cover_sub">封面图、默认封面设置</string>
+    <string name="theme_cat_all">全部</string>
+    <string name="theme_cat_anime">动漫主题</string>
+    <string name="theme_cat_fake">高仿主题</string>
+    <string name="theme_cat_chinese">国风主题</string>
+    <string name="theme_cat_simple">简洁主题</string>
+    <string name="theme_cat_ink">水墨主题</string>
+    <string name="theme_import_net">从网络导入</string>
+    <string name="theme_import_url_hint">粘贴主题地址，如 https://legado.aoaostar.com/sources/9c92e8e8.json</string>
+    <string name="theme_imported">已导入，可在主题广场「全部」里查看</string>
+    <string name="theme_apply">应用主题</string>
+    <string name="theme_applied">已应用</string>
+    <string name="theme_apply_ok">主题已应用</string>
+    <string name="theme_author">作者</string>
+    <string name="theme_update">更新</string>
+    <string name="theme_category">分类</string>
+    <string name="theme_version">版本</string>
+    <string name="theme_intro">主题简介</string>
+    <string name="theme_layout_plan">内置排版方案</string>
+    <string name="theme_layout_plan_sub">一键导入精美阅读排版</string>
+    <string name="theme_import_layout">导入排版</string>
+    <string name="theme_layout_url_hint">粘贴排版源地址（readConfig）</string>
+    <string name="theme_day_badge">白天</string>
+    <string name="theme_night_badge">夜间</string>
+    <string name="theme_icon_default">默认图标</string>
+    <string name="theme_icon_n">图标 %1$s</string>
+    <string name="theme_icon_changed">图标已切换，桌面图标稍后更新</string>
+    <string name="theme_icon_current">当前使用</string>
+    <string name="theme_font_empty">还没有添加字体</string>
+    <string name="theme_font_add">添加字体</string>
+    <string name="theme_font_set_ok">已设为正文字体</string>
+    <string name="theme_font_not_font">请选择 ttf 或 otf 字体文件</string>
+    <string name="theme_bg_new">新建排版</string>
+    <string name="theme_bg_applied">已切换排版</string>
+    <string name="theme_bg_empty">还没有排版方案</string>
+    <string name="theme_url_empty">请先粘贴地址</string>
+</resources>

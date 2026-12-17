@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 调整首页布局弹窗 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <CheckBox
+        android:id="@+id/cbContinue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_keep_reading" />
+
+    <CheckBox
+        android:id="@+id/cbTrend"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_trend" />
+
+    <CheckBox
+        android:id="@+id/cbStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_total_stats" />
+
+    <CheckBox
+        android:id="@+id/cbLibrary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_library" />
+
+    <CheckBox
+        android:id="@+id/cbNotes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_recent_notes" />
+</LinearLayout>

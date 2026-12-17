@@ -57,4 +57,7 @@ interface BookmarkDao {
     @Delete
     fun delete(vararg bookmark: Bookmark)
 
+    @Query("select * from bookmarks order by time desc limit :limit")
+    fun recent(limit: Int): List<Bookmark>
+
 }

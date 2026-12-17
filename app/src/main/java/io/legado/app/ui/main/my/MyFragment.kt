@@ -27,7 +27,11 @@ import io.legado.app.ui.config.ConfigActivity
 import io.legado.app.ui.config.ConfigTag
 import io.legado.app.ui.dict.rule.DictRuleActivity
 import io.legado.app.ui.file.FileManageActivity
+import io.legado.app.ui.main.MainActivity
 import io.legado.app.ui.main.MainFragmentInterface
+import io.legado.app.ui.main.my.theme.FontManageActivity
+import io.legado.app.ui.main.my.theme.ReadBgActivity
+import io.legado.app.ui.main.my.theme.ThemeManageActivity
 import io.legado.app.ui.replace.ReplaceRuleActivity
 import io.legado.app.utils.LogUtils
 import io.legado.app.utils.getPrefBoolean
@@ -145,6 +149,11 @@ class MyFragment() : BaseFragment(R.layout.fragment_my_config), MainFragmentInte
         override fun onPreferenceTreeClick(preference: Preference): Boolean {
             when (preference.key) {
                 "bookSourceManage" -> startActivity<BookSourceActivity>()
+                "rssManage" -> (activity as? MainActivity)?.showRssPage()
+                "themeManage" -> startActivity<ThemeManageActivity>()
+                "fontManage" -> startActivity<FontManageActivity>()
+                "readBgManage" -> startActivity<ReadBgActivity>()
+                "historyRecord" -> startActivity<ReadRecordActivity>()
                 "replaceManage" -> startActivity<ReplaceRuleActivity>()
                 "dictRuleManage" -> startActivity<DictRuleActivity>()
                 "txtTocRuleManage" -> startActivity<TxtTocRuleActivity>()

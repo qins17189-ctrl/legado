@@ -4,6 +4,10 @@
     tools:showIn="bottom_navigation_view">
 
     <item
+        android:id="@+id/menu_home"
+        android:icon="@drawable/ic_bottom_home"
+        android:title="@string/home" />
+    <item
         android:id="@+id/menu_bookshelf"
         android:icon="@drawable/ic_bottom_books"
         android:title="@string/bookshelf" />
@@ -12,12 +16,12 @@
         android:icon="@drawable/ic_bottom_explore"
         android:title="@string/discovery" />
     <item
-        android:id="@+id/menu_rss"
-        android:icon="@drawable/ic_bottom_rss_feed"
-        android:title="@string/rss" />
-    <item
         android:id="@+id/menu_my_config"
         android:icon="@drawable/ic_bottom_person"
         android:title="@string/my" />
+    <item
+        android:id="@+id/menu_explore_tab"
+        android:icon="@drawable/ic_bottom_grid"
+        android:title="@string/explore_tab" />
 
 </menu>

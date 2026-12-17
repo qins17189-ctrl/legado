@@ -186,4 +186,14 @@ object PreferKey {
     const val showReadTitleAddition = "showReadTitleAddition"
     const val readBarStyleFollowPage = "readBarStyleFollowPage"
     const val contentSelectSpeakMod = "contentReadAloudMod"
+    // [HOME-MOD] 首页仪表盘
+    const val dailyReadGoalMinutes = "dailyReadGoalMinutes"
+    const val homeShowTrend = "homeShowTrend"
+    const val homeShowStats = "homeShowStats"
+    const val homeShowLibrary = "homeShowLibrary"
+    const val homeShowNotes = "homeShowNotes"
+    const val homeShowContinue = "homeShowContinue"
+    // [HOME-MOD] 主题管理（日间/夜间当前主题名）
+    const val themeDayName = "themeDayName"
+    const val themeNightName = "themeNightName"
 }

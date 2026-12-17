@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HOME-MOD] 首页仪表盘颜色（夜间，和录屏一致：纯黑底 + 深灰卡片 + 亮蓝） -->
+<resources>
+    <color name="home_bg">#FF000000</color>
+    <color name="home_card">#FF1E2126</color>
+    <color name="home_card_text">#FFFFFFFF</color>
+    <color name="home_secondary_text">#FF9AA0A6</color>
+    <color name="home_accent">#FF29A9EB</color>
+    <color name="home_chip_bg">#FF2A2E33</color>
+    <color name="home_track">#FF3A3F45</color>
+</resources>

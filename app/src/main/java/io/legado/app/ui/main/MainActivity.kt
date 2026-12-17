@@ -39,6 +39,8 @@ import io.legado.app.ui.main.bookshelf.BaseBookshelfFragment
 import io.legado.app.ui.main.bookshelf.style1.BookshelfFragment1
 import io.legado.app.ui.main.bookshelf.style2.BookshelfFragment2
 import io.legado.app.ui.main.explore.ExploreFragment
+import io.legado.app.ui.main.explore.ExploreTabFragment
+import io.legado.app.ui.main.home.HomeFragment
 import io.legado.app.ui.main.my.MyFragment
 import io.legado.app.ui.main.rss.RssFragment
 import io.legado.app.ui.widget.dialog.TextDialog
@@ -68,20 +70,24 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
 
     override val binding by viewBinding(ActivityMainBinding::inflate)
     override val viewModel by viewModels<MainViewModel>()
-    private val idBookshelf = 0
+    // [HOME-MOD] tab id 同时也是底部导航菜单项的下标（menu 顺序：首页/书架/发现/我的/探索）
+    private val idHome = 0
+    private val idBookshelf = 1
     private val idBookshelf1 = 11
     private val idBookshelf2 = 12
-    private val idExplore = 1
-    private val idRss = 2
+    private val idExplore = 2
     private val idMy = 3
+    private val idExploreTab = 4
+    private val idRss = 5
     private var exitTime: Long = 0
     private var bookshelfReselected: Long = 0
     private var exploreReselected: Long = 0
     private var pagePosition = 0
     private val fragmentMap = hashMapOf<Int, Fragment>()
-    private var bottomMenuCount = 4
+    private var bottomMenuCount = 6
     private val EXIT_INTERVAL = 2000L
-    private val realPositions = arrayOf(idBookshelf, idExplore, idRss, idMy)
+    // [HOME-MOD] 前 5 位是底部导航可见 tab，末位是订阅隐藏页（不占导航位）
+    private val realPositions = arrayOf(idHome, idBookshelf, idExplore, idMy, idExploreTab, idRss)
     private val adapter by lazy {
         TabFragmentPageAdapter(supportFragmentManager)
     }
@@ -96,7 +102,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 binding.viewPagerMain.currentItem = 0
                 return@addCallback
             }
-            (fragmentMap[getFragmentId(0)] as? BookshelfFragment2)?.let {
+            (fragmentMap[getFragmentId(realPositions.indexOf(idBookshelf))] as? BookshelfFragment2)?.let {
                 if (it.back()) {
                     return@addCallback
                 }
@@ -141,28 +147,35 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean = binding.run {
         when (item.itemId) {
+            R.id.menu_home ->
+                viewPagerMain.setCurrentItem(realPositions.indexOf(idHome), false)
+
             R.id.menu_bookshelf ->
-                viewPagerMain.setCurrentItem(0, false)
+                viewPagerMain.setCurrentItem(realPositions.indexOf(idBookshelf), false)
 
             R.id.menu_discovery ->
                 viewPagerMain.setCurrentItem(realPositions.indexOf(idExplore), false)
 
-            R.id.menu_rss ->
-                viewPagerMain.setCurrentItem(realPositions.indexOf(idRss), false)
-
             R.id.menu_my_config ->
                 viewPagerMain.setCurrentItem(realPositions.indexOf(idMy), false)
+
+            R.id.menu_explore_tab ->
+                viewPagerMain.setCurrentItem(realPositions.indexOf(idExploreTab), false)
         }
         return false
     }
 
     override fun onNavigationItemReselected(item: MenuItem) {
         when (item.itemId) {
+            R.id.menu_home -> {
+                (fragmentMap[getFragmentId(realPositions.indexOf(idHome))] as? HomeFragment)?.gotoTop()
+            }
+
             R.id.menu_bookshelf -> {
                 if (System.currentTimeMillis() - bookshelfReselected > 300) {
                     bookshelfReselected = System.currentTimeMillis()
                 } else {
-                    (fragmentMap[getFragmentId(0)] as? BaseBookshelfFragment)?.gotoTop()
+                    (fragmentMap[getFragmentId(realPositions.indexOf(idBookshelf))] as? BaseBookshelfFragment)?.gotoTop()
                 }
             }
 
@@ -170,7 +183,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 if (System.currentTimeMillis() - exploreReselected > 300) {
                     exploreReselected = System.currentTimeMillis()
                 } else {
-                    (fragmentMap[1] as? ExploreFragment)?.compressExplore()
+                    (fragmentMap[idExplore] as? ExploreFragment)?.compressExplore()
                 }
             }
         }
@@ -178,7 +191,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
 
     private fun initView() = binding.run {
         viewPagerMain.setEdgeEffectColor(primaryColor)
-        viewPagerMain.offscreenPageLimit = 3
+        viewPagerMain.offscreenPageLimit = 4
         viewPagerMain.adapter = adapter
         viewPagerMain.addOnPageChangeListener(PageChangeCallback())
         bottomNavigationView.elevation = elevation
@@ -326,7 +339,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
      * 如果重启太快fragment不会重建,这里更新一下书架的排序
      */
     override fun recreate() {
-        (fragmentMap[getFragmentId(0)] as? BaseBookshelfFragment)?.run {
+        (fragmentMap[getFragmentId(realPositions.indexOf(idBookshelf))] as? BaseBookshelfFragment)?.run {
             upSort()
         }
         super.recreate()
@@ -335,7 +348,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
     override fun observeLiveBus() {
         viewModel.onUpBooksLiveData.observe(this) {
             if (onUpBooksBadgeView == null) {
-                onUpBooksBadgeView = binding.bottomNavigationView.addBadgeView(0)
+                onUpBooksBadgeView = binding.bottomNavigationView.addBadgeView(realPositions.indexOf(idBookshelf))
             }
             onUpBooksBadgeView!!.setBadgeCount(it)
         }
@@ -351,7 +364,7 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 }
                 upBottomMenu()
                 if (it) {
-                    viewPagerMain.setCurrentItem(bottomMenuCount - 1, false)
+                    viewPagerMain.setCurrentItem(realPositions.indexOf(idMy), false)
                 }
             }
         }
@@ -362,29 +375,30 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
 
     private fun upBottomMenu() {
         val showDiscovery = AppConfig.showDiscovery
-        val showRss = AppConfig.showRSS
         binding.bottomNavigationView.menu.let { menu ->
             menu.findItem(R.id.menu_discovery).isVisible = showDiscovery
-            menu.findItem(R.id.menu_rss).isVisible = showRss
         }
         var index = 0
+        realPositions[index++] = idHome
+        realPositions[index++] = idBookshelf
         if (showDiscovery) {
-            index++
-            realPositions[index] = idExplore
+            realPositions[index++] = idExplore
         }
-        if (showRss) {
-            index++
-            realPositions[index] = idRss
-        }
-        index++
-        realPositions[index] = idMy
+        realPositions[index++] = idMy
+        realPositions[index++] = idExploreTab
+        // [HOME-MOD] 订阅页保留在 ViewPager 末尾，不占底部导航
+        realPositions[index] = idRss
         bottomMenuCount = index + 1
         adapter.notifyDataSetChanged()
     }
 
     private fun upHomePage() {
         when (AppConfig.defaultHomePage) {
-            "bookshelf" -> {}
+            "home" -> {} // [HOME-MOD] 默认就是首页（第 0 页）
+            "bookshelf" -> binding.viewPagerMain.setCurrentItem(
+                realPositions.indexOf(idBookshelf), false
+            )
+
             "explore" -> if (AppConfig.showDiscovery) {
                 binding.viewPagerMain.setCurrentItem(realPositions.indexOf(idExplore), false)
             }
@@ -394,6 +408,23 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
             }
 
             "my" -> binding.viewPagerMain.setCurrentItem(realPositions.indexOf(idMy), false)
+        }
+    }
+
+    // [HOME-MOD] 打开订阅隐藏页（从「我的」进入）
+    fun showRssPage() {
+        binding.viewPagerMain.setCurrentItem(realPositions.indexOf(idRss), false)
+    }
+
+    // [HOME-MOD] 跳到书架页（首页书库概览点击用）
+    fun switchToBookshelf() {
+        binding.viewPagerMain.setCurrentItem(realPositions.indexOf(idBookshelf), false)
+    }
+
+    // [HOME-MOD] 跳到发现页（探索页按钮用）
+    fun switchToExplore() {
+        if (AppConfig.showDiscovery) {
+            binding.viewPagerMain.setCurrentItem(realPositions.indexOf(idExplore), false)
         }
     }
 
@@ -409,7 +440,10 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
 
         override fun onPageSelected(position: Int) {
             pagePosition = position
-            binding.bottomNavigationView.menu[realPositions[position]].isChecked = true
+            // [HOME-MOD] 订阅页不在导航里，不点亮任何 tab
+            if (realPositions[position] != idRss) {
+                binding.bottomNavigationView.menu[realPositions[position]].isChecked = true
+            }
         }
 
     }
@@ -431,6 +465,9 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 || (fragmentId == idExplore && any is ExploreFragment)
                 || (fragmentId == idRss && any is RssFragment)
                 || (fragmentId == idMy && any is MyFragment)
+                || (fragmentId == idHome && any is HomeFragment)
+                || (fragmentId == idExploreTab && any is ExploreTabFragment)
+                || (fragmentId == idRss && any is RssFragment)
             ) {
                 return POSITION_UNCHANGED
             }
@@ -442,6 +479,8 @@ class MainActivity : VMBaseActivity<ActivityMainBinding, MainViewModel>(),
                 idBookshelf1 -> BookshelfFragment1(position)
                 idBookshelf2 -> BookshelfFragment2(position)
                 idExplore -> ExploreFragment(position)
+                idHome -> HomeFragment(position)
+                idExploreTab -> ExploreTabFragment(position)
                 idRss -> RssFragment(position)
                 else -> MyFragment(position)
             }

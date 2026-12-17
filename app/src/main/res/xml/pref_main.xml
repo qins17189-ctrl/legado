@@ -4,11 +4,54 @@
     android:divider="@color/transparent"
     app:allowDividerBelow="false">
 
+    <io.legado.app.lib.prefs.PreferenceCategory
+        android:title="@string/theme_shortcuts"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:iconSpaceReserved="false">
+
+        <io.legado.app.lib.prefs.Preference
+            android:icon="@drawable/ic_theme_palette"
+            android:key="themeManage"
+            android:summary="@string/theme_manage_desc"
+            android:title="@string/theme_manage"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.Preference
+            android:icon="@drawable/ic_theme_font"
+            android:key="fontManage"
+            android:summary="@string/theme_font_manage_desc"
+            android:title="@string/theme_font_manage"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.Preference
+            android:icon="@drawable/ic_theme_image"
+            android:key="readBgManage"
+            android:summary="@string/theme_read_bg_desc"
+            android:title="@string/theme_read_bg"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.Preference
+            android:icon="@drawable/ic_theme_history"
+            android:key="historyRecord"
+            android:summary="@string/read_record_summary"
+            android:title="@string/read_record"
+            app:iconSpaceReserved="false" />
+
+    </io.legado.app.lib.prefs.PreferenceCategory>
+
     <io.legado.app.lib.prefs.Preference
         android:icon="@drawable/ic_cfg_source"
         android:key="bookSourceManage"
         android:summary="@string/book_source_manage_desc"
         android:title="@string/book_source_manage"
+        app:iconSpaceReserved="false" />
+
+    <io.legado.app.lib.prefs.Preference
+        android:icon="@drawable/ic_bottom_rss_feed"
+        android:key="rssManage"
+        android:summary="@string/rss_manage_desc"
+        android:title="@string/rss_manage"
         app:iconSpaceReserved="false" />
 
     <io.legado.app.lib.prefs.Preference
